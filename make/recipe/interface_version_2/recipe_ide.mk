@@ -6,8 +6,8 @@
 #
 ################################################################################
 # \copyright
-# (c) 2022-2025, Cypress Semiconductor Corporation (an Infineon company)
-# or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
+# Copyright (c) 2022-2026, Infineon Technologies AG, or an affiliate of
+# Infineon Technologies AG. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,7 +27,7 @@ MTB_RECIPE__IDE_SUPPORTED:=eclipse vscode uvision5 ewarm8
 include $(MTB_TOOLS__RECIPE_DIR)/make/recipe/interface_version_2/recipe_ide_common.mk
 
 ##############################################
-# Eclipe VSCode
+# VSCode
 ##############################################
 ifeq ($(firstword $(MTB_APPLICATION_SUBPROJECTS)),$(notdir $(realpath $(MTB_TOOLS__PRJ_DIR))))
 _MTB_RECIPE__IS_FIRST_PRJ=1

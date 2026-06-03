@@ -13,11 +13,18 @@ This release of the XMC7000 and Traveo II GNU make build recipe includes complet
     * GCC
     * IAR
     * ARM Compiler 6
-    * LLVM Embedded Toolchain for Arm (Experimental)
+    * LLVM Embedded Toolchain for Arm
 
 ### What Changed?
+#### v1.7.0
+* Added support for the TRAVEO T2G CYT6BJ device series.
+* Improved project export support for Keil uVision and IAR Embedded Workbench.
+* Set the default VFP_SELECT value to hardfp for IAR Embedded Workbench exports.
+* Added Advanced KitProg3 Programming support to launch the ModusToolbox Programmer GUI directly from Eclipse.
+* Fixed an issue where exporting TRAVEO T2G devices to IAR Embedded Workbench selected an incorrect device name.
+
 #### v1.6.1
-* Added support for TRAVEO™ T2G CYT3DL device series.
+* Added support for TRAVEO T2G CYT3DL device series.
 
 #### v1.6.0
 * Moved CFLAGS, CXXFLAGS, ASFLAGS, LDFLAGS variables to be added after default flags. In case of conflict, most toolchains select the last flags as the option. This allows those variables to overwrite the default flags.
@@ -62,10 +69,10 @@ This version of the XMC7000 and Traveo II build system was validated for compati
 
 | Software and Tools                        | Version |
 | :---                                      | :----:  |
-| ModusToolbox Software Environment         | 3.5     |
-| GCC Compiler                              | 11.3    |
-| IAR Compiler                              | 9.3     |
-| ARM Compiler                              | 6.16    |
+| ModusToolboxâ„¢ Software Environment        | 3.8     |
+| GCC Compiler                              | 14.2.1  |
+| IAR Compiler                              | 9.70.2  |
+| ARM Compiler                              | 6.22    |
 
 Minimum required ModusToolbox Software Environment: v3.4
 
@@ -74,4 +81,4 @@ Minimum required ModusToolbox Software Environment: v3.4
 * [ModusToolbox](https://www.infineon.com/cms/en/design-support/tools/sdk/modustoolbox-software)
 
 ---
-(c) 2022-2025, Cypress Semiconductor Corporation (an Infineon company) or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
+Copyright (c) 2022-2026, Infineon Technologies AG, or an affiliate of Infineon Technologies AG. All rights reserved.

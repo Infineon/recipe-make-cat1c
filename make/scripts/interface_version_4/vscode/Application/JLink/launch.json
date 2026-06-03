@@ -90,7 +90,33 @@
                                 "continue"//triple-core only//
                             ]//triple-core only//
                         }//triple-core only//
-                    }//triple-core only//
+                    },//triple-core only//
+                    {//quad-core only//
+                        "name": "Attach &&_MTB_RECIPE__MCU_NAME&& CM7_2 (JLink)",     // Name of CM7_2 attach configuration//quad-core only//
+                        "folder": "./&&_MTB_RECIPE__FOURTH_APP_NAME&&",//quad-core only//
+                        "overrides": {//quad-core only//
+                            "overrideRestartCommands": [//quad-core only//
+                                "monitor halt"//quad-core only//
+                            ],//quad-core only//
+                            "postStartSessionCommands": [//quad-core only//
+                                "tb main",//quad-core only//
+                                "continue"//quad-core only//
+                            ]//quad-core only//
+                        }//quad-core only//
+                    },//quad-core only//
+                    {//penta-core only//
+                        "name": "Attach &&_MTB_RECIPE__MCU_NAME&& CM7_3 (JLink)",     // Name of CM7_3 attach configuration//penta-core only//
+                        "folder": "./&&_MTB_RECIPE__FIFTH_APP_NAME&&",//penta-core only//
+                        "overrides": {//penta-core only//
+                            "overrideRestartCommands": [//penta-core only//
+                                "monitor halt"//penta-core only//
+                            ],//penta-core only//
+                            "postStartSessionCommands": [//penta-core only//
+                                "tb main",//penta-core only//
+                                "continue"//penta-core only//
+                            ]//penta-core only//
+                        }//penta-core only//
+                    }//penta-core only//
                 ]
             }
         }

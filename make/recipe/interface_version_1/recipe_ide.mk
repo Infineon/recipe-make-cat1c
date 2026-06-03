@@ -6,8 +6,8 @@
 #
 ################################################################################
 # \copyright
-# (c) 2022-2025, Cypress Semiconductor Corporation (an Infineon company)
-# or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
+# Copyright (c) 2022-2026, Infineon Technologies AG, or an affiliate of
+# Infineon Technologies AG. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -180,8 +180,8 @@ endif
 ifeq ($(filter ewarm8,$(MAKECMDGOALS)),ewarm8)
 
 # The device name format needs to match the name of the device in the IAR database.
-# Expected format for Cypress single core devices is {MPN-name}.
-# Expected format for Cypress multi core device is {MPN-name}{Core}.
+# Expected format for Infineon single core devices is {MPN-name}.
+# Expected format for Infineon multi core device is {MPN-name}{Core}.
 ewarm8_recipe_data_file:
 	$(call mtb__file_write,$(MTB_RECIPE__IDE_RECIPE_DATA_FILE),$(DEVICE)$(_MTB_RECIPE__IAR_CORE_SUFFIX))
 
