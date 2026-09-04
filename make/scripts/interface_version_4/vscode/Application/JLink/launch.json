@@ -38,6 +38,7 @@
             "cwd": "${workspaceFolder}",
             "executable": "&&_MTB_RECIPE__ELF_FILE_APPLICATION&&",
             "servertype": "jlink",
+            "debuggerArgs": ["-l", "30"],
             "device": "&&_MTB_RECIPE__DEVICE_DEBUG&&",
             "interface": "&&_MTB_RECIPE__PROBE_INTERFACE&&",
             "serialNumber": "&&_MTB_RECIPE__PROBE_SERIAL&&",
@@ -75,7 +76,10 @@
                             "postStartSessionCommands": [
                                 "tb main",
                                 "continue"
-                            ]
+                            ],
+                            "liveWatch": {
+                                "enabled": false
+                            }
                         }
                     },
                     {//triple-core only//
@@ -88,7 +92,10 @@
                             "postStartSessionCommands": [//triple-core only//
                                 "tb main",//triple-core only//
                                 "continue"//triple-core only//
-                            ]//triple-core only//
+                            ],//triple-core only//
+                            "liveWatch": {//triple-core only//
+                                "enabled": false//triple-core only//
+                            }//triple-core only//
                         }//triple-core only//
                     },//triple-core only//
                     {//quad-core only//
@@ -101,7 +108,10 @@
                             "postStartSessionCommands": [//quad-core only//
                                 "tb main",//quad-core only//
                                 "continue"//quad-core only//
-                            ]//quad-core only//
+                            ],//quad-core only//
+                            "liveWatch": {//quad-core only//
+                                "enabled": false//quad-core only//
+                            }//quad-core only//
                         }//quad-core only//
                     },//quad-core only//
                     {//penta-core only//
@@ -114,7 +124,10 @@
                             "postStartSessionCommands": [//penta-core only//
                                 "tb main",//penta-core only//
                                 "continue"//penta-core only//
-                            ]//penta-core only//
+                            ],//penta-core only//
+                            "liveWatch": {//penta-core only//
+                                "enabled": false//penta-core only//
+                            }//penta-core only//
                         }//penta-core only//
                     }//penta-core only//
                 ]

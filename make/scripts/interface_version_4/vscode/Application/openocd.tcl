@@ -17,3 +17,4 @@ if {$::ENABLE_CM73} {
 }
 
 &&_MTB_RECIPE__OPENOCD_CHIP&& sflash_restrictions 1
+&&_MTB_RECIPE__OPENOCD_PROBE_FREQUENCY_CMD&&

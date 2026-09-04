@@ -9,3 +9,4 @@ ${TARGET}.cm71 configure -rtos auto -rtos-wipe-on-reset-halt 1 //CM7_1 Only//
 ${TARGET}.cm72 configure -rtos auto -rtos-wipe-on-reset-halt 1 //CM7_2 Only//
 ${TARGET}.cm73 configure -rtos auto -rtos-wipe-on-reset-halt 1 //CM7_3 Only//
 &&_MTB_RECIPE__OPENOCD_CHIP&& sflash_restrictions 1
+&&_MTB_RECIPE__OPENOCD_PROBE_FREQUENCY_CMD&&

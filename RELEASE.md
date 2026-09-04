@@ -16,6 +16,10 @@ This release of the XMC7000 and Traveo II GNU make build recipe includes complet
     * LLVM Embedded Toolchain for Arm
 
 ### What Changed?
+#### v1.8.0
+* Added Advanced KitProg3 Programming task in VS Code export.
+* Fixed IAR Embedded Workbench export incorrectly selecting hardfp libraries for cores without FPU.
+
 #### v1.7.0
 * Added support for the TRAVEO T2G CYT6BJ device series.
 * Improved project export support for Keil uVision and IAR Embedded Workbench.
@@ -60,7 +64,7 @@ This release of the XMC7000 and Traveo II GNU make build recipe includes complet
 * Initial release
 
 ### Product/Asset Specific Instructions
-Builds require that the ModusToolbox tools be installed on your machine. This comes with the ModusToolbox install. On Windows machines, it is recommended that CLI builds be executed using the Cygwin.bat located in ModusToolBox/tools\_x.y/modus-shell install directory. This guarantees a consistent shell environment for your builds.
+Builds require that the ModusToolbox™ tools be installed on your machine. This comes with the ModusToolbox™ install. On Windows machines, it is recommended that CLI builds be executed using the Cygwin.bat located in ModusToolBox/tools\_x.y/modus-shell install directory. This guarantees a consistent shell environment for your builds.
 
 To list the build options, run the "help" target by typing "make help" in CLI. For a verbose documentation on a specific subject type "make help CY\_HELP={variable/target}", where "variable" or "target" is one of the listed make variables or targets.
 
@@ -78,7 +82,6 @@ Minimum required ModusToolbox Software Environment: v3.4
 
 ### More information
 * [Infineon GitHub](https://github.com/Infineon)
-* [ModusToolbox](https://www.infineon.com/cms/en/design-support/tools/sdk/modustoolbox-software)
-
+* [ModusToolbox™](https://www.infineon.com/cms/en/design-support/tools/sdk/modustoolbox-software)
 ---
 Copyright (c) 2022-2026, Infineon Technologies AG, or an affiliate of Infineon Technologies AG. All rights reserved.

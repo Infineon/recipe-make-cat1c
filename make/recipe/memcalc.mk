@@ -102,7 +102,9 @@ application_memcalc : $(_MTB_RECIPE__TARG_DEPENDENCY_FILE) | app
 # Just building the current project with build_proj or in an IDE. In this case run memory report on the current project's elf file.
 ifneq (,$(MTB_IDE__TARG_FILE))
 _MTB_RECIPE__MEMREPORT_ELF_FILES:=$(call mtb__path_normalize,$(MTB_IDE__TARG_FILE))
-_MTB_RECIPE__MEMREPORT_PROJECT_ELF_PAIRS:=$(notdir $(basename $(call mtb__path_normalize,$(MTB_IDE__TARG_FILE))))=$(call mtb__path_normalize,$(MTB_IDE__TARG_FILE))
+# Use the actual project directory name so multi-project IDE exports accumulate
+# memreport data even when CY_IDE_PRJNAME forces identical ELF basenames.
+_MTB_RECIPE__MEMREPORT_PROJECT_ELF_PAIRS:=$(_MTB_RECIPE__PROJECT_DIR_NAME)=$(call mtb__path_normalize,$(MTB_IDE__TARG_FILE))
 else
 ifeq (COMBINED,$(MTB_TYPE))
 _MTB_RECIPE__MEMREPORT_ELF_FILES:=$(_MTB_RECIPE__LAST_CONFIG_TARG_FILE)
