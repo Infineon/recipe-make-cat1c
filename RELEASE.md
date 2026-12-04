@@ -13,11 +13,17 @@ This release of the XMC7000 and Traveo II GNU make build recipe includes complet
     * GCC
     * IAR
     * ARM Compiler 6
-    * LLVM Embedded Toolchain for Arm
+    * Arm Toolchain for Embedded
 
 ### What Changed?
+#### v1.9.0
+* Added DWARF debug information for ARM assembler sources (.s and .S) in Debug configurations to enable source-level assembly debugging.
+* Changed Eclipse combiner-signer launch configuration names to no longer include the combiner-signer configuration name. Single-core projects now use the application name, and multi-core projects use the project name.
+* Fixed the VS Code Advanced Programming task terminating ModusToolbox™ Programmer when its terminal closes on macOS/Linux.
+* Updated IAR toolchain flags to stop forcing --no_dwarf4 and use the compiler default DWARF format.
+
 #### v1.8.0
-* Added Advanced KitProg3 Programming task in VS Code export.
+* Added Advanced Programming Eclipse launch configuration / VS Code task, allowing to launch ModusToolbox™ Programmer over KitProg3 or J-Link.
 * Fixed IAR Embedded Workbench export incorrectly selecting hardfp libraries for cores without FPU.
 
 #### v1.7.0
@@ -73,7 +79,7 @@ This version of the XMC7000 and Traveo II build system was validated for compati
 
 | Software and Tools                        | Version |
 | :---                                      | :----:  |
-| ModusToolbox™ Software Environment        | 3.8     |
+| ModusToolbox™ Software Environment        | 3.9     |
 | GCC Compiler                              | 14.2.1  |
 | IAR Compiler                              | 9.70.2  |
 | ARM Compiler                              | 6.22    |

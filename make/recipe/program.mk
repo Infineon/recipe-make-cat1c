@@ -28,6 +28,7 @@ ifeq ($(WHICHFILE),true)
 $(info Processing $(lastword $(MAKEFILE_LIST)))
 endif
 
+_MTB_RECIPE__ADVANCED_PROGRAM_SUPPORTS_JLINK:=true
 include $(MTB_TOOLS__RECIPE_DIR)/make/recipe/program_common.mk
 
 ifeq ($(_MTB_RECIPE__PROGRAM_INTERFACE_SUBDIR), JLink)
@@ -65,9 +66,21 @@ _MTB_RECIPE__OPENOCD_DEBUG_ARGS=$(_MTB_RECIPE__OPENOCD_SCRIPTS) $(_MTB_RECIPE__O
 
 _MTB_RECIPE__JLINK_DEBUG_ARGS=-if $(_MTB_RECIPE__PROBE_INTERFACE) -device $(_MTB_RECIPE__JLINK_DEVICE_CFG_DEBUG) -endian little -speed auto -port 2337 -swoport 2338 -telnetport 2339 -vd -ir -localhostonly 1 -singlerun -strict -timeout 0 -nogui
 
-# Advanced KitProg3 Programming extra arguments
+# Advanced Programming extra arguments
 ifneq (,$(findstring CY_ENABLE_XIP_PROGRAM,$(DEFINES)))
 _MTB_RECIPE__ADVANCED_PROGRAM_EXTRA_ARGS:=--sflash-restrictions 1 --qspi-enable=on
 else
 _MTB_RECIPE__ADVANCED_PROGRAM_EXTRA_ARGS:=--sflash-restrictions 1 --qspi-enable=off
+endif
+
+# Custom QSPI flashloader, when the application provides one. Passed for both
+# KitProg3 and J-Link.
+CY_QSPI_FLM_DIR_OUTPUT?=$(CY_QSPI_FLM_DIR)
+ifneq ($(CY_QSPI_FLM_DIR_OUTPUT),)
+_MTB_RECIPE__ADVANCED_PROGRAM_EXTRA_ARGS+=--qspi-flm "$(call mtb__path_normalize,$(patsubst %/,%,$(CY_QSPI_FLM_DIR_OUTPUT))/CAT1C_SMIF.FLM)"
+endif
+
+# For J-Link, mtb-programmer accepts the J-Link device alias in place of the MPN.
+ifeq ($(_MTB_RECIPE__PROGRAM_INTERFACE_SUBDIR),JLink)
+_MTB_RECIPE__ADVANCED_PROGRAM_MPN:=$(_MTB_RECIPE__JLINK_DEVICE_CFG_PROGRAM)
 endif
